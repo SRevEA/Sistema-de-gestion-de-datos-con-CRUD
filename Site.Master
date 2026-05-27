@@ -1,0 +1,86 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="P2ASPNet.SiteMaster" %>
+
+<!DOCTYPE html>
+
+<html lang="es">
+<head runat="server">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - PARCIAL2</title>
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+
+    <webopt:bundlereference runat="server" path="~/Content/css" />
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+
+</head>
+<body>
+    <form runat="server">
+        <asp:ScriptManager runat="server">
+            <Scripts>
+                <%--To learn more about bundling scripts in ScriptManager see https://go.microsoft.com/fwlink/?LinkID=301884 --%>
+                <%--Framework Scripts--%>
+                <asp:ScriptReference Name="MsAjaxBundle" />
+                <asp:ScriptReference Name="jquery" />
+                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
+                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
+                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
+                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
+                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
+                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
+                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
+                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
+                <asp:ScriptReference Name="WebFormsBundle" />
+                <%--Site Scripts--%>
+            </Scripts>
+        </asp:ScriptManager>
+
+        <nav style="background:#333; padding:35px;">
+
+    <!-- SIN SESIÓN -->
+    <asp:Panel ID="pnlPublico" runat="server">
+        <a href="Default.aspx" style="color:white; margin-right:15px;">Productos</a>
+        <a href="Login.aspx" style="color:white; margin-right:15px;">Login</a>
+        <a href="Registro.aspx" style="color:white; margin-right:15px;">Registro</a>
+    </asp:Panel>
+
+   
+    <asp:Panel ID="pnlCliente" runat="server" Visible="false">
+        <a href="Default.aspx" style="color:white; margin-right:15px;">Productos</a>
+        <a href="ServicioAlarmas.aspx" style="color:white; margin-right:15px;">Alarmas</a>
+        <a href="SistemasVigilancia.aspx" style="color:white; margin-right:15px;">Vigilancia</a>
+        <a href="Mantenimiento.aspx" style="color:white; margin-right:15px;">Mantenimiento</a>
+        <a href="Carrito.aspx" style="color:white; margin-right:15px;">Carrito</a>
+    </asp:Panel>
+
+    <asp:Panel ID="pnlEmpleado" runat="server" Visible="false">
+        <a href="Datos.aspx" style="color:white; margin-right:15px;">Empleados</a>
+        <a href="Clientes.aspx" style="color:white; margin-right:15px;">Clientes</a>
+        <a href="Facturas.aspx" style="color:white; margin-right:15px;">Facturas</a>
+    </asp:Panel>
+
+
+    <span style="float:right;">
+        <asp:Label ID="lblUsuario" runat="server" ForeColor="White"></asp:Label>
+        <asp:Button ID="btnLogout" runat="server" Text="Cerrar sesión" 
+            OnClick="btnLogout_Click" Visible="false"/>
+    </span>
+            </nav>
+
+        <div class="container body-content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+            <hr />
+            <footer>
+                <p>&copy; <%: DateTime.Now.Year %> - Parcial 2</p>
+            </footer>
+        </div>
+    </form>
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/Scripts/bootstrap.js") %>
+    </asp:PlaceHolder>
+</body>
+</html>
